@@ -96,6 +96,9 @@ struct AttributedStringVisitor: MarkupVisitor {
     }
     
     mutating func visitHTMLBlock(_ html: HTMLBlock) {
+        // Comments render as nothing, so there's nothing to warn about.
+        let trimmed = html.rawHTML.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.hasPrefix("<!--") && trimmed.hasSuffix("-->") { return }
         print("*** [MarkdownToAttributedString] warning: HTML blocks aren't yet supported. (HTML: \(html.rawHTML))")
     }
     
